@@ -4,8 +4,9 @@ by: Bruno Sajermann
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/brunosajermann)
 
-Desktop-style web app to create leagues, teams and players for **FIFA Street (2012)** running on the
-[ReStreet](https://github.com/samuelit0davila/fifa-street-pc-port) PC port (2.x). It builds a patch from the game's own files: new leagues with their
+Desktop-style web app to create leagues, teams and players for **FIFA Street (2012)**. This fork supports both the
+[ReStreet](https://github.com/samuelit0davila/fifa-street-pc-port) PC port (2.x) and the
+[Street12-NX](https://github.com/JohnJames29/Street12-NX) Nintendo Switch port. It builds a patch from the game's own files: new leagues with their
 flag, teams with crest and kits (generated or real FIFA 14-16 kits), players with photo, attributes, skills,
 appearance and real scanned faces from FIFA 14 face packs, starting lineups per game mode, editing the game's
 original leagues, teams and players, hiding or locking its original leagues and teams, and optional patches to the game itself (e.g. keeping the close-up face at any
@@ -23,15 +24,24 @@ The interface is available in Portuguese (Brazil) and English, with light and da
   save** (the game only seeds a new save from the database).
 - Everything is rebuilt from the untouched originals on every build, so the output never depends on what is
   installed.
-- **Install in game** copies the patch into the game's `Game/` folder and **Uninstall** puts the original files back.
-  Both delete the current save, so the game creates a new one (with or without the mod). You can also export the
-  patch as a zip and copy its `Game` folder over the game's by hand.
+- For ReStreet, **Install in game** copies the patch into the game's `Game/` folder and **Uninstall** puts the
+  original files back. Both delete the current save, so the game creates a new one (with or without the mod). You can
+  also export the patch as a zip and copy its `Game` folder over the game's by hand.
+- For Street12-NX, the app exports a ZIP for manual installation on the SD card. It includes the
+  `switch/street12-nx/GameData` path and installation instructions; the app does not write to the SD card directly.
 
 ## Requirements
 
 - Windows 10 or 11 (64-bit)
 - FIFA Street (2012) with ReStreet 2.x (tested with 2.0.4, 2.0.8, 2.1.3 and 2.1.4), on a clean install: the first-run
   screen checks the game files and copies the originals the app works from
+- Nintendo Switch with [Street12-NX](https://github.com/JohnJames29/Street12-NX) v0.91.0. This fork recognizes either
+  the SD-card root or `switch/street12-nx/GameData` and builds from the Street12-NX `data1.big` / `data1.bh` base.
+  Switch support is experimental and has been tested with v0.91.0.
+
+For Switch, choose **Export ZIP for Switch** after building, back up the existing `switch/street12-nx/GameData`
+folder, and extract the ZIP at the SD-card root. Create a new save on the Switch to load edited leagues, teams and
+players. The ZIP does not include original game files; provide your own game files.
 
 ## Download
 
